@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>All In One Printer Software Tool | all you will ever need</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <!-- Add logo/ self drawn  -->
+        <h2 class="brand-name">AIO Printer Software Stop</h2>
+        <p class="brand-tagline">
+          All you need to print documents—why use it? Because it’s easy to use,
+          duh.
+        </p>
+      </div>
+      <nav class="steps" aria-label="Workflow steps">
+        <span class="step active" data-step="1">1. Upload</span>
+        <span class="step" data-step="2">2. Perspective Correction</span>
+        <span class="step" data-step="3">3. Rearrange &amp; Print</span>
+      </nav>
+      <div class="theme-row">
+        <button
+          type="button"
+          id="themeToggleBtn"
+          class="theme-toggle"
+          aria-pressed="false"
+        >
+          Dark mode
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section id="page-upload" class="page active">
+        <div
+          id="dropZone"
+          class="upload-card"
+          tabindex="0"
+          role="button"
+          aria-label="Click or drag image here"
+        >
+          <svg class="upload-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M19.35 10.04A7.49 7.49 0 0 0 12 4C9.11 4 6.6 5.64 5.35 8.04A5.994 5.994 0 0 0 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96ZM14 13v4h-4v-4H7l5-5 5 5h-3Z"
+            />
+          </svg>
+          <p class="upload-title">Click or drag image here</p>
+          <p class="upload-sub">Supports JPG, PNG formats</p>
+          <input
+            id="fileInput"
+            type="file"
+            accept="image/jpeg,image/png,image/gif,image/*"
+            hidden
+          />
+        </div>
+        <div class="upload-tray">
+          <p class="tray-limit">Maximum 3 images</p>
+        </div>
+        <button
+          type="button"
+          id="nextToCorrectionBtn"
+          class="btn-next"
+          disabled
+        >
+          Next: Correction
+        </button>
+        <div class="how-it-works" aria-labelledby="howItWorksHeading">
+          <h2 id="howItWorksHeading">How it works</h2>
+          <ol>
+            <li>Upload any off-center document that you needed to print.</li>
+            <li>Adjust the image dimensions however you like.</li>
+            <li>
+              Resize the images on the canvas provided and print your document.
+            </li>
+          </ol>
+          <h2>Not compatibility</h2>
+          <ol class="compatibility-note">
+            <li>
+              File like PDF/AVIF are not support but you can change it at
+              <a href="https://cloudconvert.com/jpg-converter" target="_blank"
+                >jpg-converter</a
+              >.
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section id="page-correction" class="page" hidden>
+        <div class="select-area">
+          <p class="correction-title">Choose Area</p>
+          <p class="correction-sub">
+            Drag the points into the area you want to display
+          </p>
+
+          <div class="correction-stage" id="selectStage">
+            <img id="sourceImg" alt="" />
+            <svg
+              class="quad-overlay"
+              viewBox="0 0 100 100"
+              preserveAspectRatio="none"
+            >
+              <polygon id="quadPoly" />
+            </svg>
+            <button
+              type="button"
+              class="quad-handle"
+              data-corner="0"
+              aria-label="Top left corner"
+            ></button>
+            <button
+              type="button"
+              class="quad-handle"
+              data-corner="1"
+              aria-label="Top right corner"
+            ></button>
+            <button
+              type="button"
+              class="quad-handle"
+              data-corner="2"
+              aria-label="Bottom right corner"
+            ></button>
+            <button
+              type="button"
+              class="quad-handle"
+              data-corner="3"
+              aria-label="Bottom left corner"
+            ></button>
+          </div>
+
+          <div class="correction-tray"></div>
+        </div>
+
+        <div class="live-area">
+          <p class="correction-title">Preview images</p>
+          <p class="correction-sub">
+            Check if you are satisfied with the images
+          </p>
+          <div class="correction-stage">
+            <canvas id="previewCanvas" width="600" height="420"></canvas>
+          </div>
+        </div>
+
+        <div class="correction-actions">
+          <button type="button" id="backToUploadBtn">Back to Upload</button>
+          <button type="button" id="skipCorrectionBtn">Skip Correction</button>
+          <button type="button" id="resetCornersBtn">Reset Corners</button>
+          <button type="button" id="nextToEditBtn">
+            Next: Rearrange &amp; Print
+          </button>
+        </div>
+      </section>
+
+      <section id="page-edit" class="page" hidden>
+        <div class="canva-workspace">
+          <div class="canva-toolbar">
+            <button type="button" id="backToCorrectionBtn">
+              <span>Back to Correction</span>
+            </button>
+            <div class="export">
+              <button type="button" id="printNextBtn">Print Next</button>
+              <button type="button" id="printSheetBtn">
+                <span>Print</span>
+              </button>
+              <button type="button" id="shareSheetBtn">
+                <span>Share</span>
+              </button>
+            </div>
+          </div>
+          <div class="canva-stage-wrap">
+            <div
+              class="canva-item-bar"
+              role="toolbar"
+              aria-label="Item actions"
+            >
+              <button type="button" data-action="undo" disabled>Undo</button>
+              <button type="button" data-action="redo" disabled>Redo</button>
+              <button type="button" data-action="front" disabled>Front</button>
+              <button type="button" data-action="back" disabled>Back</button>
+              <button type="button" data-action="duplicate" disabled>
+                Duplicate
+              </button>
+              <button type="button" data-action="lock" disabled>Lock</button>
+              <button type="button" data-action="reset" disabled>
+                Reset crop
+              </button>
+              <button type="button" data-action="delete" disabled>
+                Delete
+              </button>
+            </div>
+            <div
+              class="a4-sheet"
+              id="a4Sheet"
+              role="region"
+              aria-label="A4 page canvas"
+            ></div>
+          </div>
+        </div>
+      </section>
+      <footer class="site-footer">
+        <div class="footer-inner">
+          <p>&copy; 2026 AIO-Printer. All rights reserved.</p>
+          <nav class="footer-links" aria-label="Social media">
+            <a
+              href="https://github.com/GoldSalide"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                width="18"
+                height="18"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <path
+                  d="M12 .5C5.65.5.5 5.65.5 12c0 5.09 3.29 9.4 7.86 10.93.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.77.11 3.06.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.4-5.25 5.68.41.36.78 1.07.78 2.15 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"
+                />
+              </svg>
+              <span>GitHub</span>
+            </a>
+            <a
+              href="https://www.youtube.com/@Leafleon-o8r"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="YouTube"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                width="18"
+                height="18"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <path
+                  d="M23.5 6.2a3 3 0 0 0-2.1-2.12C19.54 3.55 12 3.55 12 3.55s-7.54 0-9.4.53A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.12c1.86.53 9.4.53 9.4.53s7.54 0 9.4-.53a3 3 0 0 0 2.1-2.12A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8ZM9.6 15.57V8.43L15.82 12 9.6 15.57Z"
+                />
+              </svg>
+              <span>YouTube</span>
+            </a>
+          </nav>
+        </div>
+      </footer>
+    </main>
+
+    <script src="app.js" defer></script>
+  </body>
+</html>

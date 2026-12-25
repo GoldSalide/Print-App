@@ -1,0 +1,907 @@
+:root {
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --stage-bg: #f3f4f6;
+  --bar-border: #d8dee9;
+  --bar-btn-bg: #f1f5f9;
+  --bar-btn-hover: #e2f0fd;
+  --a4-sheet: #fff;
+  --dark: #0f172a;
+  --text: #475569;
+  --muted: #64748b;
+  --light: #94a3b8;
+  --border: #cbd5e1;
+  --panel: #f0f2f5;
+  --blue: #1b82f8;
+  --purple: #7d2ae8;
+  --grey-btn: #555964;
+  --red: #ff1616;
+  --card-shadow: 0 2px 10px rgba(15, 23, 42, 0.08);
+  --sheet-shadow: 0 12px 32px rgba(15, 23, 42, 0.16);
+  --footer-clearance: 72px;
+}
+
+html[data-theme="dark"] {
+  --bg: #18181b;
+  --surface: #18181b;
+  --stage-bg: #18181b;
+  --bar-border: #3a3a40;
+  --bar-btn-bg: #1b181b;
+  --bar-btn-hover: #262629;
+  --a4-sheet: #0a0a0a;
+  --dark: #f4f4f5;
+  --text: #d4d4d8;
+  --muted: #a1a1aa;
+  --light: #71717a;
+  --border: #36363c;
+  --panel: #121214;
+  --card-shadow: 0 4px 16px rgba(255, 255, 255, 0.07);
+  --sheet-shadow: 0 12px 34px rgba(255, 255, 255, 0.12);
+}
+
+html {
+  scroll-padding-bottom: var(--footer-clearance);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--dark);
+}
+
+/* ========== Header ========== */
+.topbar {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  text-align: center;
+  margin-top: 30px;
+  padding: 0 24px;
+}
+
+.brand {
+  line-height: 1.25;
+}
+
+.brand-name {
+  margin: 0 0 6px;
+  font-size: 2rem;
+}
+
+.brand-tagline {
+  margin: 0;
+  padding: 0 60px;
+}
+
+.steps {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 28px 48px;
+}
+
+.step {
+  padding: 10px 22px;
+  border-radius: 999px;
+  font-size: 1rem;
+  line-height: 1.2;
+}
+
+.theme-row {
+  position: absolute;
+  top: 0;
+  right: 24px;
+  margin-top: 8px;
+}
+
+.theme-toggle {
+  padding: 6px 14px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--dark);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.theme-toggle:hover {
+  background: var(--bar-btn-hover);
+}
+
+.page:not(.active) {
+  display: none;
+}
+
+/* ========== Upload page (desktop-first) ========== */
+#page-upload.active {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr) 260px;
+  align-items: start;
+  gap: 14px 24px;
+  padding: 0 20px 28px;
+}
+
+.upload-card,
+.upload-tray {
+  width: min(680px, 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: var(--surface);
+}
+
+.upload-card {
+  justify-content: center;
+  gap: 8px;
+  min-height: 240px;
+  padding: 40px 24px;
+  border: 2px dashed var(--border);
+  border-radius: 16px;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.upload-card:hover,
+.upload-card.dragover {
+  border-color: var(--muted);
+  background: var(--stage-bg);
+}
+
+.upload-icon {
+  width: 56px;
+  height: 56px;
+  margin-bottom: 4px;
+  fill: var(--light);
+}
+
+.upload-title {
+  margin: 0;
+  color: var(--text);
+  font-size: 1.35rem;
+  font-weight: 400;
+}
+
+.upload-sub {
+  margin: 0;
+  color: var(--light);
+  font-size: 0.92rem;
+}
+
+.upload-tray {
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+.tray-slots {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  overflow-x: auto;
+}
+
+.tray-slot {
+  position: relative;
+  flex: 0 0 96px;
+  height: 96px;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.tray-slot.is-active {
+  border-color: var(--dark);
+}
+
+.tray-slot img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tray-remove {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 22px;
+  height: 22px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.75);
+  color: #fff;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.btn-next {
+  align-self: center;
+  margin-top: 4px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--blue);
+  color: #fff;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.btn-next:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+#page-upload > * {
+  grid-column: 2;
+  justify-self: center;
+}
+
+#page-upload > .how-it-works {
+  grid-column: 1;
+  grid-row: 1 / span 3;
+  justify-self: stretch;
+  align-self: stretch;
+  min-height: 420px;
+  padding: 16px 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  color: var(--text);
+  line-height: 1.6;
+}
+
+.how-it-works h2 {
+  margin: 0 0 8px;
+  color: var(--dark);
+  font-size: 1.1rem;
+}
+
+.how-it-works ol {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.how-it-works li {
+  font-size: 15px;
+  line-height: 1.3;
+  margin-bottom: 4px;
+}
+
+.how-it-works .compatibility-note {
+  list-style-type: none;
+  padding-left: 0;
+}
+
+.compatibility-note a {
+  color: red;
+}
+
+/* ========== Correction page ========== */
+#page-correction.active {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 20px;
+  width: min(1640px, 95vw);
+  margin: 0 auto;
+  padding: 0 16px 28px;
+}
+
+.select-area,
+.live-area {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  padding: 16px 18px 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+.correction-title {
+  margin: 0;
+  color: var(--dark);
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.correction-sub {
+  margin: 0 0 6px;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.correction-stage {
+  position: relative;
+  width: 100%;
+  height: 400px;
+  background: var(--stage-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  user-select: none;
+  touch-action: none;
+}
+
+.correction-stage img,
+.correction-stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.quad-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.quad-overlay polygon {
+  fill: rgba(27, 130, 248, 0.08);
+  stroke: var(--blue);
+  stroke-width: 0.65;
+  vector-effect: non-scaling-stroke;
+}
+
+.quad-handle {
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  margin: -7.5px 0 0 -7.5px;
+  padding: 0;
+  border: 2px solid #fff;
+  border-radius: 999px;
+  background: var(--blue);
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.3);
+  cursor: grab;
+}
+
+.quad-handle:active {
+  cursor: grabbing;
+}
+
+.correction-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.correction-actions button {
+  border: 0;
+  border-radius: 10px;
+  background: var(--grey-btn);
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.correction-actions #resetCornersBtn {
+  background: var(--red);
+}
+
+.correction-actions #skipCorrectionBtn {
+  color: var(--dark);
+}
+
+.correction-actions #nextToEditBtn {
+  background: var(--blue);
+}
+
+/* ========== Edit page: layout and toolbars ========== */
+#page-edit.active {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - 72px);
+  background: var(--panel);
+}
+
+.canva-workspace {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 12px;
+  padding: 14px 20px 18px;
+}
+
+.canva-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 14px;
+  background: var(--surface);
+  border-radius: 10px;
+  box-shadow: var(--card-shadow);
+}
+
+.canva-toolbar #backToCorrectionBtn {
+  margin-right: auto;
+  background: var(--grey-btn);
+}
+
+.canva-toolbar .export {
+  display: flex;
+  gap: 8px;
+}
+
+.canva-toolbar button {
+  border: 0;
+  border-radius: 10px;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+#nextToCorrectionBtn,
+#backToUploadBtn,
+#skipCorrectionBtn,
+#resetCornersBtn,
+#nextToEditBtn,
+.canva-toolbar button {
+  width: 200px;
+  height: 40px;
+  padding: 0;
+  font-size: 14px;
+}
+
+.canva-toolbar #printNextBtn {
+  background: var(--purple);
+}
+
+.canva-toolbar #printSheetBtn {
+  background: var(--blue);
+}
+
+.canva-toolbar #shareSheetBtn {
+  background: #16a34a;
+}
+
+.canva-toolbar button:hover {
+  filter: brightness(1.1);
+}
+
+.canva-stage-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  align-items: center;
+  padding: 16px 24px 24px;
+}
+
+.canva-item-bar {
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  z-index: 40;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  width: max-content;
+  max-width: calc(100% - 16px);
+  padding: 6px 8px;
+  background: var(--panel);
+  border: 1px solid var(--bar-border);
+  border-radius: 12px;
+  box-shadow: var(--card-shadow);
+  transform: translateX(-50%);
+  overflow-x: auto;
+}
+
+.canva-item-bar button {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  padding: 6px 12px;
+  background: var(--bar-btn-bg);
+  color: var(--dark);
+  border: 1px solid var(--bar-border);
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.canva-item-bar button:hover:not(:disabled) {
+  background: var(--bar-btn-hover);
+}
+
+.canva-item-bar button:disabled {
+  color: var(--muted);
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* ========== Edit page: A4 sheet and images ========== */
+.a4-sheet {
+  position: relative;
+  flex-shrink: 0;
+  width: min(490px, 74vw, max(300px, calc((100vh - 285px) * 210 / 297)));
+  aspect-ratio: 210 / 297;
+  background: var(--a4-sheet);
+  box-shadow: var(--sheet-shadow);
+  overflow: hidden;
+  user-select: none;
+  touch-action: none;
+  margin-top: 64px;
+}
+
+.canva-item {
+  position: absolute;
+  outline: none;
+  cursor: grab;
+}
+
+.canva-item.is-locked {
+  cursor: default;
+}
+
+.canva-item.is-selected.is-locked {
+  outline: 2px dashed var(--blue);
+}
+
+.canva-item-clip {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.canva-item-clip img {
+  position: absolute;
+  display: block;
+  max-width: none;
+  pointer-events: none;
+}
+
+/* ========== Edit page: selection handles ========== */
+.canva-selection-layer {
+  position: absolute;
+  z-index: 30;
+  outline: 2px solid var(--blue);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.85);
+  pointer-events: none;
+}
+
+.canva-handle {
+  position: absolute;
+  z-index: 5;
+  width: 12px;
+  height: 12px;
+  padding: 0;
+  background: #fff;
+  border: 2px solid var(--blue);
+  border-radius: 999px;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  touch-action: none;
+}
+
+.canva-handle[data-handle="c-nw"] { left: 0; top: 0; cursor: nwse-resize; }
+.canva-handle[data-handle="c-ne"] { left: 100%; top: 0; cursor: nesw-resize; }
+.canva-handle[data-handle="c-se"] { left: 100%; top: 100%; cursor: nwse-resize; }
+.canva-handle[data-handle="c-sw"] { left: 0; top: 100%; cursor: nesw-resize; }
+
+.canva-handle[data-handle="e-n"],
+.canva-handle[data-handle="e-s"] { left: 50%; width: 28px; height: 7px; cursor: ns-resize; }
+.canva-handle[data-handle="e-w"],
+.canva-handle[data-handle="e-e"] { top: 50%; width: 7px; height: 28px; cursor: ew-resize; }
+.canva-handle[data-handle="e-n"] { top: 0; }
+.canva-handle[data-handle="e-s"] { top: 100%; }
+.canva-handle[data-handle="e-w"] { left: 0; }
+.canva-handle[data-handle="e-e"] { left: 100%; }
+
+.canva-handle[data-handle="rotate"] {
+  left: 50%;
+  top: calc(100% + 26px);
+  width: 18px;
+  height: 18px;
+  cursor: grab;
+}
+
+.canva-rotate-readout {
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 50px);
+  transform: translateX(-50%);
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: var(--dark);
+  color: var(--bg);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+}
+
+.canva-rotate-readout[hidden] {
+  display: none;
+}
+
+/* ========== Edit page: snap guides ========== */
+.guide {
+  position: absolute;
+  z-index: 1000;
+  background: #e11d8f;
+  pointer-events: none;
+}
+
+.guide-x { top: 0; bottom: 0; width: 1px; }
+.guide-y { left: 0; right: 0; height: 1px; }
+
+/* ========== Footer ========== */
+.site-footer {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 20;
+  padding: 16px 24px;
+  font-size: 0.85rem;
+  color: var(--muted);
+  border-top: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+.footer-links {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.footer-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.15s ease;
+}
+
+.footer-links a:hover {
+  color: var(--blue);
+  text-decoration: underline;
+}
+
+/* Keep the fixed footer from covering page content */
+.page.active {
+  padding-bottom: var(--footer-clearance);
+}
+
+/* Extra bottom space on short screens */
+@media (max-height: 910px) {
+  .page.active::after {
+    content: "";
+    display: block;
+    grid-column: 1 / -1;
+    width: 100%;
+    height: 84px;
+    flex-shrink: 0;
+  }
+
+  #page-upload.active .how-it-works {
+    margin-bottom: 120px;
+    padding-bottom: 32px;
+  }
+
+  #page-upload.active .how-it-works::after {
+    content: "";
+    display: block;
+    height: 48px;
+  }
+}
+
+/* ========== Width breakpoints, largest to smallest ========== */
+@media (max-width: 1300px) {
+  #page-upload.active {
+    grid-template-columns: minmax(0, 680px);
+    justify-content: center;
+  }
+
+  #page-upload > * {
+    grid-column: 1;
+  }
+
+  #page-upload > .how-it-works {
+    grid-row: auto;
+    justify-self: center;
+    width: min(680px, 100%);
+    min-height: 0;
+  }
+}
+
+@media (max-width: 900px) {
+  #page-correction.active {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 750px) {
+  .theme-row {
+    position: static;
+    display: flex;
+    justify-content: flex-end;
+    width: 100%;
+    margin: 4px 0 0;
+  }
+
+  .canva-item-bar {
+    flex-wrap: wrap;
+    width: calc(100% - 16px);
+    overflow-x: visible;
+  }
+
+  .canva-item-bar button {
+    flex: 1 1 auto;
+  }
+
+  #page-upload.active {
+    padding-bottom: 140px;
+  }
+
+  #page-upload.active .how-it-works {
+    margin-bottom: 36px;
+    padding-bottom: 24px;
+  }
+
+  #page-upload.active .how-it-works::after {
+    content: "";
+    display: block;
+    height: 36px;
+  }
+
+  #page-correction.active {
+    padding-bottom: 140px;
+  }
+
+  #page-correction.active .correction-actions {
+    margin-bottom: 28px;
+  }
+}
+
+@media (max-width: 730px) {
+  .canva-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    padding: 12px 14px;
+  }
+
+  .canva-toolbar #backToCorrectionBtn {
+    width: 100%;
+    margin: 0;
+  }
+
+  .canva-toolbar .export {
+    width: 100%;
+    gap: 10px;
+  }
+
+  .canva-toolbar .export button {
+    flex: 1;
+  }
+}
+
+@media (max-width: 675px) {
+  .a4-sheet {
+    margin-top: 104px;
+  }
+}
+
+@media (max-width: 650px) {
+  .steps {
+    gap: 8px 12px;
+    width: 100%;
+    padding: 0 10px;
+  }
+
+  .step {
+    padding: 8px 10px;
+  }
+}
+
+@media (max-width: 600px) {
+  :root {
+    --footer-clearance: 96px;
+  }
+
+  .footer-inner {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+@media (max-width: 400px) {
+  .steps {
+    gap: 6px;
+    padding: 0 4px;
+  }
+
+  .step {
+    padding: 6px 5px;
+  }
+}
+
+/* ========== Print layout ========== */
+@page {
+  size: A4 portrait;
+  margin: 0;
+}
+
+@media print {
+  html,
+  body {
+    width: 210mm;
+    height: 297mm;
+    margin: 0;
+    padding: 0;
+    background: #fff;
+  }
+
+  .topbar,
+  #page-upload,
+  #page-correction,
+  .canva-toolbar,
+  .canva-item-bar,
+  .canva-selection-layer,
+  .guide,
+  .site-footer {
+    display: none !important;
+  }
+
+  #page-edit.active,
+  .canva-workspace,
+  .canva-stage-wrap {
+    display: block !important;
+    position: static;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    background: #fff !important;
+  }
+
+  .a4-sheet {
+    width: 210mm !important;
+    height: 297mm !important;
+    margin: 0 !important;
+    background: #fff !important;
+    box-shadow: none !important;
+  }
+
+  .canva-item.is-selected {
+    outline: none !important;
+  }
+}
